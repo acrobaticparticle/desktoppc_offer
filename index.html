@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Megkímélt gamer PC Intel Core i7-4790 processzorral, ASUS Z97-A alaplappal és GTX 1660 Super videokártyával.">
+  <title>Megkímélt PC – i7-4790, GTX 1660 Super</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101318;
+      --panel: #191f28;
+      --panel-2: #202936;
+      --text: #e8edf4;
+      --muted: #aab5c4;
+      --accent: #76b7ff;
+      --line: #303b49;
+      --radius: 13px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.62 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    a { color: var(--accent); }
+    .page { width: min(940px, calc(100% - 28px)); margin: 28px auto 54px; }
+    header, section, .intro, .notice {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    header { padding: clamp(20px, 4vw, 34px); margin-bottom: 16px; }
+    .eyebrow {
+      color: var(--accent); text-transform: uppercase; letter-spacing: .12em;
+      font-size: .75rem; font-weight: 750;
+    }
+    h1 { margin: 7px 0 8px; line-height: 1.16; font-size: clamp(1.7rem, 5vw, 2.55rem); }
+    h2 { margin: 0 0 14px; font-size: 1.22rem; }
+    h3 { margin: 0 0 7px; font-size: 1rem; color: #dce8f7; }
+    p { margin: 0 0 12px; }
+    p:last-child { margin-bottom: 0; }
+    .subtitle { color: var(--muted); margin: 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
+    .chip {
+      border: 1px solid #3b536d; background: #1b2b3c; color: #c9e2ff;
+      padding: 5px 10px; border-radius: 999px; font-size: .84rem;
+    }
+    .intro, section { padding: clamp(17px, 3vw, 25px); margin-top: 15px; }
+    .lead-grid {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(220px, .85fr);
+      gap: 20px; align-items: start;
+    }
+    .specs {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px;
+      margin-top: 16px;
+    }
+    .spec {
+      padding: 11px 13px; border-radius: 10px; background: var(--panel-2);
+      border: 1px solid var(--line);
+    }
+    .spec b { display: block; font-size: .78rem; color: var(--muted); font-weight: 600; }
+    .spec span { font-weight: 700; }
+    .gallery { display: flex; flex-wrap: wrap; gap: 9px; margin: 12px 0 3px; }
+    figure { margin: 0; }
+    .thumb {
+      display: block; width: 116px; height: 88px; overflow: hidden;
+      border: 1px solid var(--line); border-radius: 9px; background: #0c0f13;
+    }
+    .thumb img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .18s ease; }
+    .thumb:hover img { transform: scale(1.06); }
+    .hero-image { width: 100%; }
+    .hero-image .thumb { width: 100%; height: auto; aspect-ratio: 16 / 11; }
+    .hero-image .thumb img { object-fit: contain; }
+    .caption { color: var(--muted); font-size: .78rem; margin-top: 5px; }
+    .item { padding: 13px 0; border-top: 1px solid var(--line); }
+    .item:first-of-type { border-top: 0; padding-top: 0; }
+    .item p { color: var(--muted); }
+    ul { margin: 8px 0 0; padding-left: 21px; }
+    li { margin: 5px 0; }
+    .notice { padding: 16px 18px; margin-top: 15px; background: #1b2733; }
+    .notice strong { color: #d8eaff; }
+    .muted { color: var(--muted); }
+    footer { color: var(--muted); text-align: center; font-size: .82rem; padding: 22px 8px 0; }
+    /* CSS-only lightbox: kattintásra a kép nagy nézetben nyílik meg. */
+    .lightbox {
+      display: none; position: fixed; z-index: 99; inset: 0; padding: 24px;
+      background: rgba(0, 0, 0, .92); align-items: center; justify-content: center;
+    }
+    .lightbox:target { display: flex; }
+    .lightbox img {
+      display: block; max-width: min(96vw, 1400px); max-height: 88vh;
+      width: auto; height: auto; object-fit: contain; border-radius: 5px;
+      box-shadow: 0 12px 50px #000;
+    }
+    .lightbox .close {
+      position: fixed; top: 12px; right: 20px; color: white; text-decoration: none;
+      font-size: 2rem; line-height: 1; padding: 8px 12px;
+    }
+    .lightbox .hint {
+      position: fixed; bottom: 12px; left: 0; right: 0; text-align: center;
+      color: #cbd2dc; font-size: .8rem; pointer-events: none;
+    }
+    @media (max-width: 650px) {
+      .page { width: min(100% - 18px, 940px); margin-top: 9px; }
+      .lead-grid { grid-template-columns: 1fr; }
+      .hero-image { max-width: 480px; }
+      .thumb { width: 100px; height: 76px; }
+      .specs { grid-template-columns: 1fr 1fr; }
+      .lightbox { padding: 12px; }
+    }
+    @media (max-width: 360px) { .specs { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="eyebrow">Eladó asztali számítógép</div>
+      <h1>Megkímélt PC minőségi alkatrészekkel</h1>
+      <p class="subtitle">Intel Core i7-4790 · ASUS Z97-A · GeForce GTX 1660 Super 6 GB</p>
+      <div class="chips">
+        <span class="chip">16 GB DDR3 RAM</span>
+        <span class="chip">GTX 1660 Super 6 GB</span>
+        <span class="chip">2× Samsung SSD</span>
+        <span class="chip">650 W moduláris táp</span>
+      </div>
+    </header>
+
+    <div class="intro">
+      <div class="lead-grid">
+        <div>
+          <h2>Röviden a gépről</h2>
+          <p>Eladó korábbi gamer PC-m. Stabil, megbízható számítógép, mind munkára, mind játékra (még mindig, ami elfut 6 GB VRAM-mal).</p>
+          <p>A PC legtöbb alkatrésze 2015-ben lett vásárolva (kitérek rá, ahol ez nem igaz). A CPU és a GPU sosem volt túlhúzva (amennyiben a gyári tuningot nem számítjuk).</p>
+          <p>Többnyire általános, napi feladatokra használtam és időnként természetesen játékra. Sosem futtattam egy napon túl nagy terhelésen, a legtöbb amit megélt, az hosszabb, sok órás játékmenet lehetett.</p>
+        </div>
+        <figure class="hero-image">
+          <a class="thumb" href="#photo-1" aria-label="Fő kép nagyítása"><img src="images/Pc_insight.JPG" alt="A számítógép" fetchpriority="high"></a>
+          <figcaption class="caption">A számítógép – kattints a képre a nagyításhoz.</figcaption>
+        </figure>
+      </div>
+      <div class="specs">
+        <div class="spec"><b>Processzor</b><span>Intel Core i7-4790 · 3,6 GHz</span></div>
+        <div class="spec"><b>Videokártya</b><span>ASUS GTX 1660 Super · 6 GB</span></div>
+        <div class="spec"><b>Memória</b><span>16 GB Kingston HyperX DDR3</span></div>
+        <div class="spec"><b>Tároló</b><span>370 GB SSD + 1 TB HDD</span></div>
+      </div>
+      <p style="margin-top:15px">A ház belseje mindig takarítva volt, sőt saját mesh-t ragasztottam bele oldalt és felül (eltávolítható). A processzort idén nyáron újra pasztáztam. A VGA eredeti állapotú, sosem volt szétszerelve vagy újrapasztázva.</p>
+      <p>A ház hátlapjának szélére egy fehér színű fénycső lett elhelyezve (inverteres), molex csatival csatlakozik a tápra belül. Ez a hátlapon lévő portokba történő csatlakozást könnyítette meg. Kapcsolós, tehát nem kell világítson mindig. Szükség esetén a monitorra is átragasztható.</p>
+    </div>
+
+    <section>
+      <h2>Fő alkatrészek</h2>
+      <div class="item">
+        <h3>CPU – Intel Core i7-4790 3.6 GHz (LGA1150)</h3>
+        <p>Eredeti Intel hűtővel.</p>
+        <div class="gallery">
+          <figure><a class="thumb" href="#photo-2"><img src="images/cpu.JPG" alt="Intel processzor és hűtő" loading="lazy"></a></figure>
+          <figure><a class="thumb" href="#photo-3"><img src="images/CPU_Z_CPU.JPG" alt="CPU-Z processzor adatok" loading="lazy"></a></figure>
+        </div>
+      </div>
+      <div class="item">
+        <h3>Alaplap – ASUS Z97-A</h3>
+        <div class="gallery"><figure><a class="thumb" href="#photo-4"><img src="images/motherboard.JPG" alt="ASUS Z97-A alaplap" loading="lazy"></a></figure></div>
+      </div>
+      <div class="item">
+        <h3>Memória – 16 GB Kingston HyperX Savage DDR3 (4×4 GB)</h3>
+        <p>Stabilan fut 1866 MHz XMP-vel (a RAM 1800 MHz-esként lett vásárolva).</p>
+        <div class="gallery">
+          <figure><a class="thumb" href="#photo-5"><img src="images/cpu_and_4x4G_DIMM.JPG" alt="Processzor és négy memóriamodul" loading="lazy"></a></figure>
+          <figure><a class="thumb" href="#photo-6"><img src="images/CPU_Z_DRAM_CLKFRQ.JPG" alt="CPU-Z memóriafrekvencia" loading="lazy"></a></figure>
+          <figure><a class="thumb" href="#photo-7"><img src="images/CPU_Z_SPD.JPG" alt="CPU-Z SPD adatok" loading="lazy"></a></figure>
+        </div>
+      </div>
+      <div class="item">
+        <h3>Videokártya – ASUS Dual GeForce GTX 1660 Super 6 GB Advanced Edition</h3>
+        <p>Az eredeti csomagolás is megvan. A kártya 2020 augusztusának végén lett vásárolva.</p>
+        <div class="gallery">
+          <figure><a class="thumb" href="#photo-8"><img src="images/GTX1660S_builtin.JPG" alt="GTX 1660 Super a számítógépben" loading="lazy"></a></figure>
+          <figure><a class="thumb" href="#photo-9"><img src="images/Pc_in_work.JPG" alt="A számítógép működés közben" loading="lazy"></a></figure>
+          <figure><a class="thumb" href="#photo-10"><img src="images/GPU_Clock_Temp.JPG" alt="GPU órajel és hőmérséklet" loading="lazy"></a></figure>
+          <figure><a class="thumb" href="#photo-11"><img src="images/GPU_Z.JPG" alt="GPU-Z videokártya adatok" loading="lazy"></a></figure>
+        </div>
+      </div>
+      <div class="item">
+        <h3>Hang</h3>
+        <p>Creative Sound Blaster X-Fi XtremeGamer hangkártya, eredeti csomagolással.</p>
+      </div>
+      <div class="item">
+        <h3>Adattárolók</h3>
+        <ul>
+          <li><strong>SSD 1:</strong> Samsung 850 EVO 120 GB (kb. 9,8 TB lett rá írva eddig). OS-lemeznek továbbra is tökéletes.</li>
+          <li><strong>SSD 2:</strong> Samsung 850 EVO 250 GB (6 TB lett rá írva eddig). Játék- vagy adattároló lemeznek jó.</li>
+          <li><strong>HDD:</strong> Western Digital Black 1 TB (WDC WD1001FALS, 32 MB gyorsítótárral).</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>Tápegység – Enermax Triathlor ECO 650 W</h3>
+        <p>Moduláris tápegység.</p>
+        <div class="gallery"><figure><a class="thumb" href="#photo-12"><img src="images/package_PSU_box.JPG" alt="Enermax tápegység doboza" loading="lazy"></a></figure></div>
+      </div>
+      <div class="item">
+        <h3>Ház – Chieftec Libra Gaming Edition LF-01B Midi Tower</h3>
+        <div class="gallery">
+          <figure><a class="thumb" href="#photo-13"><img src="images/case_front_panel.JPG" alt="A számítógépház előlapi része" loading="lazy"></a></figure>
+          <figure><a class="thumb" href="#photo-14"><img src="images/case_side_panel.JPG" alt="A számítógépház oldallapja" loading="lazy"></a></figure>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Továbbiak és modok</h2>
+      <div class="item">
+        <h3>Hűtés és porszűrés</h3>
+        <p>4 darab 12 cm-es házhűtő (gyári, amelyek közül az egyik dupla, a GPU-t hűti, és sínen a grafikus kártya méretéhez igazítható). Porszűrő hálók a felső oldalon és a ház oldalán, a ventilátornyílásokon.</p>
+        <div class="gallery">
+          <figure><a class="thumb" href="#photo-15"><img src="images/case_top_fan_with_mesh.JPG" alt="Felső házventilátor porszűrő hálóval" loading="lazy"></a></figure>
+          <figure><a class="thumb" href="#photo-16"><img src="images/case_bottom_filters.JPG" alt="Alsó porszűrők" loading="lazy"></a></figure>
+        </div>
+      </div>
+      <div class="item">
+        <h3>Külső fénycső</h3>
+        <p>Fehér színű fénycső a házon kívül.</p>
+        <div class="gallery"><figure><a class="thumb" href="#photo-17"><img src="images/case_back_panel_light_tube.JPG" alt="A ház hátlapjára szerelt fénycső" loading="lazy"></a></figure></div>
+      </div>
+      <div class="item">
+        <h3>Adattárolók állapota</h3>
+        <p>Mindegyik lemez SMART-státusza rendben van.</p>
+        <div class="gallery">
+          <figure><a class="thumb" href="#photo-18"><img src="images/SSD_EVO850_120G_Health.JPG" alt="Samsung 850 EVO 120 GB állapot" loading="lazy"></a></figure>
+          <figure><a class="thumb" href="#photo-19"><img src="images/SSD_EVO850_120G_Smart.JPG" alt="Samsung 850 EVO 120 GB SMART" loading="lazy"></a></figure>
+          <figure><a class="thumb" href="#photo-20"><img src="images/SSD_EVO850_250G_Health.JPG" alt="Samsung 850 EVO 250 GB állapot" loading="lazy"></a></figure>
+          <figure><a class="thumb" href="#photo-21"><img src="images/SSD_EVO850_250G_Smart.JPG" alt="Samsung 850 EVO 250 GB SMART" loading="lazy"></a></figure>
+          <figure><a class="thumb" href="#photo-22"><img src="images/HDD_WDBlack1T_Smart.JPG" alt="Western Digital Black HDD SMART" loading="lazy"></a></figure>
+        </div>
+      </div>
+      <div class="item">
+        <h3>5,25 hüvelykes SSD-beépítő keret</h3>
+        <div class="gallery"><figure><a class="thumb" href="#photo-23"><img src="images/case_storage_block_with_ssd_rack.JPG" alt="Tárolórekesz SSD-beépítő kerettel" loading="lazy"></a></figure></div>
+      </div>
+      <div class="item">
+        <h3>Tartozékok és csatlakozók</h3>
+        <p>A ház eredeti beépítő keretei és kiegészítői megvannak. Az alaplapi kiegészítők és SATA-kábelek szintén eredeti dobozban vannak.</p>
+        <p>A frontpanelen található 2× USB 2.0, 2× USB 3.0 és headphone/mic csatlakozók közül az USB 2.0 portok és a headphone-csatlakozók javítva voltak. Az egyik USB 2.0 port már nem működik megbízhatóan.</p>
+        <div class="gallery"><figure><a class="thumb" href="#photo-24"><img src="images/case_top_panel_ports_dockbay.JPG" alt="A ház felső paneljének csatlakozói" loading="lazy"></a></figure></div>
+        <p>A ház eredeti doboza is megvan, ha valaki esetleg ajándéknak szánná, mivel nemcsak egy sima barna papírdoboz.</p>
+      </div>
+      <div class="item">
+        <h3>Windows és ajándék merevlemez</h3>
+        <p>A géphez adok egy Windows 10 Pro licenckulcsot, de telepítve is van egy újonnan létrehozott felhasználóval és az összes, a géphez elérhető driverrel. A licenckulcs csak ehhez a géphez jó.</p>
+        <p>A Windows 10 Pro Open-Shell menüvel megy és debloatolt, szóval aki a teljesen eredeti szolgáltatásokkal bíró Windowst várná, az inkább telepítse újra a kulccsal. Támpontnak viszont jó lehet.</p>
+        <p>Az érdeklődő továbbá ajándékba kaphat egy másik, 320 GB-os WD HDD-t, amennyiben arra szüksége van. A lemez SMART-státusza szintén rendben van, nincs semmi baja, csak már régebbi és ezért lassabb hardver.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>További képek</h2>
+      <p class="muted">BIOS-képernyők és a csomagolás, tartozékok.</p>
+      <div class="gallery">
+        <figure><a class="thumb" href="#photo-25"><img src="images/bios_main.JPG" alt="BIOS főképernyő" loading="lazy"></a></figure>
+        <figure><a class="thumb" href="#photo-26"><img src="images/bios_boot_devices.JPG" alt="BIOS boot eszközök" loading="lazy"></a></figure>
+        <figure><a class="thumb" href="#photo-27"><img src="images/package_accessories.JPG" alt="Tartozékok csomagolása" loading="lazy"></a></figure>
+        <figure><a class="thumb" href="#photo-28"><img src="images/package_mb_vga_sound.JPG" alt="Alaplap, videokártya és hangkártya csomagolása" loading="lazy"></a></figure>
+      </div>
+    </section>
+
+    <div class="notice">
+      <strong>Megtekintés és értékesítés</strong>
+      <p>A gépet egyben szeretném eladni. Vásárlás előtt megtekinthető, akár üzem közben is.</p>
+    </div>
+
+    <footer>Az összes kép az <code>images/</code> almappából töltődik be. A képekre kattintva nagyított nézet nyílik meg.</footer>
+  </main>
+
+  <!-- CSS :target alapú, JavaScript nélküli képnagyítások -->
+  <div class="lightbox" id="photo-1"><a class="close" href="javascript:history.back()" aria-label="Bezárás">×</a><img src="images/Pc_insight.JPG" alt="A számítógép"><span class="hint">Bezárás: kattints a × jelre vagy nyomd meg a böngésző Vissza gombját</span></div>
+  <div class="lightbox" id="photo-2"><a class="close" href="javascript:history.back()">×</a><img src="images/cpu.JPG" alt="Intel processzor és hűtő"></div>
+  <div class="lightbox" id="photo-3"><a class="close" href="javascript:history.back()">×</a><img src="images/CPU_Z_CPU.JPG" alt="CPU-Z processzor adatok"></div>
+  <div class="lightbox" id="photo-4"><a class="close" href="javascript:history.back()">×</a><img src="images/motherboard.JPG" alt="ASUS Z97-A alaplap"></div>
+  <div class="lightbox" id="photo-5"><a class="close" href="javascript:history.back()">×</a><img src="images/cpu_and_4x4G_DIMM.JPG" alt="Processzor és memória"></div>
+  <div class="lightbox" id="photo-6"><a class="close" href="javascript:history.back()">×</a><img src="images/CPU_Z_DRAM_CLKFRQ.JPG" alt="CPU-Z memóriafrekvencia"></div>
+  <div class="lightbox" id="photo-7"><a class="close" href="javascript:history.back()">×</a><img src="images/CPU_Z_SPD.JPG" alt="CPU-Z SPD"></div>
+  <div class="lightbox" id="photo-8"><a class="close" href="javascript:history.back()">×</a><img src="images/GTX1660S_builtin.JPG" alt="GTX 1660 Super"></div>
+  <div class="lightbox" id="photo-9"><a class="close" href="javascript:history.back()">×</a><img src="images/Pc_in_work.JPG" alt="PC működés közben"></div>
+  <div class="lightbox" id="photo-10"><a class="close" href="javascript:history.back()">×</a><img src="images/GPU_Clock_Temp.JPG" alt="GPU órajel és hőmérséklet"></div>
+  <div class="lightbox" id="photo-11"><a class="close" href="javascript:history.back()">×</a><img src="images/GPU_Z.JPG" alt="GPU-Z adatok"></div>
+  <div class="lightbox" id="photo-12"><a class="close" href="javascript:history.back()">×</a><img src="images/package_PSU_box.JPG" alt="Tápegység doboza"></div>
+  <div class="lightbox" id="photo-13"><a class="close" href="javascript:history.back()">×</a><img src="images/case_front_panel.JPG" alt="Ház elölről"></div>
+  <div class="lightbox" id="photo-14"><a class="close" href="javascript:history.back()">×</a><img src="images/case_side_panel.JPG" alt="Ház oldallapja"></div>
+  <div class="lightbox" id="photo-15"><a class="close" href="javascript:history.back()">×</a><img src="images/case_top_fan_with_mesh.JPG" alt="Felső ventilátor és mesh"></div>
+  <div class="lightbox" id="photo-16"><a class="close" href="javascript:history.back()">×</a><img src="images/case_bottom_filters.JPG" alt="Alsó porszűrők"></div>
+  <div class="lightbox" id="photo-17"><a class="close" href="javascript:history.back()">×</a><img src="images/case_back_panel_light_tube.JPG" alt="Fénycső a ház hátlapján"></div>
+  <div class="lightbox" id="photo-18"><a class="close" href="javascript:history.back()">×</a><img src="images/SSD_EVO850_120G_Health.JPG" alt="SSD 120 GB állapot"></div>
+  <div class="lightbox" id="photo-19"><a class="close" href="javascript:history.back()">×</a><img src="images/SSD_EVO850_120G_Smart.JPG" alt="SSD 120 GB SMART"></div>
+  <div class="lightbox" id="photo-20"><a class="close" href="javascript:history.back()">×</a><img src="images/SSD_EVO850_250G_Health.JPG" alt="SSD 250 GB állapot"></div>
+  <div class="lightbox" id="photo-21"><a class="close" href="javascript:history.back()">×</a><img src="images/SSD_EVO850_250G_Smart.JPG" alt="SSD 250 GB SMART"></div>
+  <div class="lightbox" id="photo-22"><a class="close" href="javascript:history.back()">×</a><img src="images/HDD_WDBlack1T_Smart.JPG" alt="HDD SMART"></div>
+  <div class="lightbox" id="photo-23"><a class="close" href="javascript:history.back()">×</a><img src="images/case_storage_block_with_ssd_rack.JPG" alt="SSD beépítő keret"></div>
+  <div class="lightbox" id="photo-24"><a class="close" href="javascript:history.back()">×</a><img src="images/case_top_panel_ports_dockbay.JPG" alt="Felső panel csatlakozói"></div>
+  <div class="lightbox" id="photo-25"><a class="close" href="javascript:history.back()">×</a><img src="images/bios_main.JPG" alt="BIOS főképernyő"></div>
+  <div class="lightbox" id="photo-26"><a class="close" href="javascript:history.back()">×</a><img src="images/bios_boot_devices.JPG" alt="BIOS boot eszközök"></div>
+  <div class="lightbox" id="photo-27"><a class="close" href="javascript:history.back()">×</a><img src="images/package_accessories.JPG" alt="Csomagolt tartozékok"></div>
+  <div class="lightbox" id="photo-28"><a class="close" href="javascript:history.back()">×</a><img src="images/package_mb_vga_sound.JPG" alt="Alaplap, VGA és hangkártya csomagolása"></div>
+</body>
+</html>
